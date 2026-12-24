@@ -1,7 +1,6 @@
 vim.pack.add({
   "https://github.com/folke/tokyonight.nvim",
-  { src = "https://github.com/kdheepak/lazygit.nvim", name = "lazygit" },
-  {
+  { src = "https://github.com/kdheepak/lazygit.nvim", name = "lazygit" }, {
     src = "https://github.com/neovim/nvim-lspconfig",
     name = "lspconfig",
     version = "v2.9.0"
@@ -82,4 +81,3 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.keymap.set('v', "<leader>'", "c''<Esc>P")
-vim.keymap.set('v', '<leader>"', 'c""<Esc>P')

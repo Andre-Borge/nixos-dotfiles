@@ -1,4 +1,4 @@
-{ config, lib, pkgs, pkgsUnstable, freesmlauncher, ... }: {
+{ config, lib, pkgs, pkgsUnstable, freesmlauncher, spotx-nix, inputs, ... }: {
   imports = [ 
       ./hardware-configuration.nix
       ./config/rgb/default.nix
@@ -8,6 +8,15 @@
 ##   configFile = "/etc/wireguard/protonvpn.conf";
 ##  };
   ## Boot / System basics
+  nixpkgs = {
+    config.allowUnfreePredicate =
+      pkg:
+      builtins.elem (lib.getName pkg) [
+         "spotify"
+         "spotify-spotx"
+       ];
+     overlays = [ inputs.spotx-nix.overlays.default ];
+   };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -21,7 +30,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   
   nixpkgs.config.allowUnfree = true;
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   ## Graphics / Display / Window manager(s)
   services.xserver = {
@@ -55,6 +64,9 @@
     freesmlauncher.packages.${pkgs.system}.default
     ##pkgsUnstable.proton-vpn
     ##pkgsUnstable.wireguard-tools
+    pkgs.spotify-spotx
+    pkgs.mgba
+    pkgs.google-chrome
     pkgs.python3
     pkgs.wl-clipboard
     pkgs.grim
@@ -75,8 +87,6 @@
     pkgs.tree
     pkgs.feh
     pkgs.xclip # to enable clipboard support for neovim on x11
-    pkgs.virtualbox
-    ## Tools required for Telescope(vim)
     # language servers/languages
     pkgs.lua-language-server 
     pkgs.lua
@@ -102,6 +112,7 @@
     pkgsUnstable.heroic
     pkgs.pciutils
     pkgs.i2c-tools
+    pkgsUnstable.dnsmasq
     pkgsUnstable.rusty-path-of-building
 
 ];
@@ -112,6 +123,7 @@ programs.sway = {
 };
 virtualisation.libvirtd.enable = true;
 programs.virt-manager.enable = true;
+networking.firewall.trustedInterfaces = [ "virbr0" ];
 
 programs.firefox.enable = true;
 programs.xwayland.enable = true;
@@ -125,9 +137,9 @@ programs.steam = {
     proton-ge-bin
   ];
 };
+programs.coolercontrol.enable = true;
 programs.appimage.enable = true;
 programs.appimage.binfmt = true;
-services.postgresql.enable = true;
 services.flatpak.enable = true;
 xdg.portal = {
   enable = true;
@@ -155,5 +167,6 @@ nix.gc = {
   dates = "weekly";
   options = "--delete-older-than 30d";
 };
+
 
 }

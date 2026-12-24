@@ -20,10 +20,10 @@ input type:keyboard {
 
 input type:pointer {
     accel_profile "flat"
-    pointer_accel 0
+    pointer_accel -0.5
 }
 for_window [class="steam_app_*"] fullscreen enable, border none
-
+for_window [class="steam_app_730"] fullscreen disable
 # auto open apps
 #exec env DRI_PRIME=0 steam
 bindsym $mod+shift+b exec swaymsg bar mode toggle
@@ -143,7 +143,7 @@ bindsym $mod+Shift+s exec env DRI_PRIME=0 steam
 
  
 }
-#exec swayidle -w timeout 600 'systemctl suspend' 
+exec swayidle -w timeout 600 'systemctl suspend' 
 bar {
     position bottom
 		status_command i3status

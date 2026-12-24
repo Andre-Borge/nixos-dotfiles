@@ -1,11 +1,14 @@
 {
   description = "A very basic flake";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
+    spotx-nix = {
+      url = "github:SpotX-Official/SpotX-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
       inputs = {
@@ -14,12 +17,14 @@
         };
       };
     };
+
   };
-  outputs = { self, nixpkgs, home-manager, nixpkgs-unstable, freesmlauncher,  ... }:
+  outputs = { self, nixpkgs, home-manager, nixpkgs-unstable, freesmlauncher,  ... }@inputs:
   let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       pkgsUnstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
+
   in
   {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -34,7 +39,7 @@
               home-manager.backupFileExtension = "backup";
           }
         ];
-        specialArgs = { inherit pkgsUnstable freesmlauncher; };
+        specialArgs = { inherit pkgsUnstable freesmlauncher inputs; };
       };
   };
 }
