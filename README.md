@@ -8,7 +8,7 @@ A reproducible, desktop-focused NixOS setup managed using **Nix Flakes** and **H
 - **RAM:** 32 GB DDR5
 - **Window Manager:** Sway (Wayland)
 - **Monitors:** Dual display setup (1920x1080p @ 244Hz, 1440p @ 144Hz)
-- **OS:** NixOs 26.05 (Yarara)
+- **OS:** NixOs 26.11 (Yarara)
 
 ## Configuration
 
@@ -34,18 +34,18 @@ nix.gc = {
 };
 ```
 ### Window manager and Workflows
-- Hotkey for grim and slurp to take and automatically save screenshots to ```~/Pictures``` with timestamps and copies them to clipboard using ```wl-clipboard```
+- Hotkey for grim and slurp to take and save screenshots to ```~/Pictures``` with timestamps and copies them to clipboard using ```wl-clipboard```
 
 ```sway
 bindsym $mod+shift+g exec slurp | grim -g - - | tee ~/Pictures/$(date +%s).png | wl-copy
 ```
 
 
-## Deployment & System Rebuilds
+## System Rebuilds
 
-The system configuration is in `~/nixos-dotfiles` rather than the default `/etc/nixos` location to keep all dotfiles, Flakes, and other within a single repository.
+The system configuration is in `~/nixos-dotfiles` rather than the default `/etc/nixos` location to keep all dotfiles, Flakes, and other in a single repository.
 
-To apply system updates and rebuild the environment
+To rebuild
 
 ```bash
 sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos>
